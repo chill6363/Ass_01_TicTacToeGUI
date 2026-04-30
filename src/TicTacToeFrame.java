@@ -264,10 +264,17 @@ public class TicTacToeFrame extends JFrame
 
     public boolean isWin(int player){
         //Returns all possible true wins
+        //Horizontals checked first
         return (backBoard[0][0] == player && backBoard[0][0] == backBoard[0][1] && backBoard[0][1] == backBoard[0][2]) ||
                 (backBoard[1][0] == player && backBoard[1][0] == backBoard[1][1] && backBoard[1][1] == backBoard[1][2]) ||
                 (backBoard[2][0] == player && backBoard[2][0] == backBoard[2][1] && backBoard[2][1] == backBoard[2][2]) ||
+                //Verticals
+                (backBoard[0][0] == player && backBoard[0][0] == backBoard[1][0] && backBoard[1][0] == backBoard[2][0]) ||
+                (backBoard[0][1] == player && backBoard[0][1] == backBoard[1][1] && backBoard[1][1] == backBoard[2][1]) ||
+                (backBoard[0][2] == player && backBoard[0][2] == backBoard[1][2] && backBoard[1][2] == backBoard[2][2]) ||
+                //Diagonals
                 (backBoard[0][0] == player && backBoard[0][0] == backBoard[1][1] && backBoard[1][1] == backBoard[2][2]);
+
     }
 
     public void hasWon(int player){
